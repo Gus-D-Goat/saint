@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17
+    container_name: saint
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: saint
+    # Host port 5435 because 5432-5434 are already used by other projects
+    # on this machine. Must match DATABASE_URL in .env.
+    ports:
+      - "0004:0040"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d url-s"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db-data:

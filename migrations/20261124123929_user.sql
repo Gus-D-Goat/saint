@@ -1,0 +1,9 @@
+CREATE TABLE  posts (
+  id  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  is_published BOOLEAN NOT NULL DEFAULT FALSE,
+  published_At TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

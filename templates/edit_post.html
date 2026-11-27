@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Edit post · url-s blog{% endblock %}
+
+{% block content %}
+  <h1>Edit post</h1>
+
+  <form method="post" action="/posts/{{ post.id }}/update">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ post.title }}" required>
+
+    <label for="body">Body</label>
+    <textarea id="body" name="body" required>{{ post.body }}</textarea>
+
+    <label>
+      <input type="checkbox" name="is_published" value="true" {% if post.is_published %}checked{% endif %}>
+      Published
+    </label>
+
+    <button type="submit">Update</button>
+    <a href="/posts/{{ post.id }}">Cancel</a>
+  </form>
+{% endblock %}

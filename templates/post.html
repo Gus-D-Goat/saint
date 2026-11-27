@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · url-s blog{% endblock %}
+
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p class="meta">
+      {% if post.is_published %}
+        <time>{{ post.published_display() }}</time>
+      {% else %}
+        <span class="badge">Draft — not listed on the home page</span>
+      {% endif %}
+    </p>
+
+    {# Auto-escaped by Askama; the CSS white-space keeps your line breaks. #}
+    <div class="body">{{ post.body }}</div>
+
+    <div class="actions">
+      <a href="/posts/{{ post.id }}/edit">Edit</a>
+      <form method="post" action="/posts/{{ post.id }}/delete"
+            onsubmit="return confirm('Delete this post?')">
+        <button type="submit" class="secondary">Delete</button>
+      </form>
+    </div>
+  </article>
+
+  <p><a href="/">&larr; All posts</a></p>
+{% endblock %}

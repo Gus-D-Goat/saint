@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}New post · url-s blog{% endblock %}
+
+{% block content %}
+  <h1>New post</h1>
+
+  {# The `name=` attributes are what PostForm in handlers/posts.rs reads. #}
+  <form method="post" action="/posts">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required autofocus>
+
+    <label for="body">Body</label>
+    <textarea id="body" name="body" required></textarea>
+
+    <label>
+      <input type="checkbox" name="is_published" value="true">
+      Publish immediately (untick to save as a draft)
+    </label>
+
+    <button type="submit">Save</button>
+    <a href="/">Cancel</a>
+  </form>
+{% endblock %}

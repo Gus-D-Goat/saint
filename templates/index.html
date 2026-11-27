@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}url-s blog{% endblock %}
+
+{% block content %}
+  <h1>Latest posts</h1>
+
+  {% if posts.is_empty() %}
+    <p>No posts yet. <a href="/posts/new">Write the first one</a>.</p>
+  {% else %}
+    <ul class="post-list">
+      {% for post in posts %}
+        <li>
+          <a href="/posts/{{ post.id }}">
+            <h2>{{ post.title }}</h2>
+          </a>
+          <time>{{ post.published_display() }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

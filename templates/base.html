@@ -1,0 +1,79 @@
+{# The layout every page extends. Child templates override the blocks. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}url-s blog{% endblock %}</title>
+  <style>
+    /* Small amount of CSS so the site looks finished without static files. */
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1rem;
+      line-height: 1.6;
+      color: #222;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #222;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+    }
+    header a { text-decoration: none; color: inherit; }
+    .logo { font-weight: 700; font-size: 1.1rem; }
+    a { color: #0a58ca; }
+    nav a { text-decoration: none; }
+    .post-list { list-style: none; padding: 0; }
+    .post-list li { margin-bottom: 1.5rem; }
+    .post-list h2 { margin: 0; }
+    .post-list time { color: #666; font-size: 0.9rem; }
+    .body { white-space: pre-wrap; }   {# keeps the newlines typed into the textarea #}
+    .meta { color: #666; font-size: 0.9rem; }
+    .badge {
+      background: #fff3cd;
+      color: #664d03;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    form { margin: 1rem 0; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 0.5rem;
+      font: inherit;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    textarea { min-height: 12rem; }
+    button {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      font: inherit;
+      border: 1px solid #0a58ca;
+      border-radius: 4px;
+      background: #0a58ca;
+      color: white;
+      cursor: pointer;
+    }
+    button.secondary { background: white; color: #0a58ca; }
+    .actions { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; }
+    .actions form { margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">url-s blog</a>
+    <nav><a href="/posts/new">+ New post</a></nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
